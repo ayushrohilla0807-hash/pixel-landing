@@ -1,0 +1,80 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light, clean, subtle palette (HSL values for tailwind use) */
+    --background: 210 20% 98%; /* near white */
+    --foreground: 215 10% 12%; /* dark slate */
+
+    --card: 210 25% 100%;
+    --card-foreground: 215 10% 12%;
+
+    --popover: 210 25% 100%;
+    --popover-foreground: 215 10% 12%;
+
+    --primary: 174 64% 35%; /* teal */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 16% 96%;
+    --secondary-foreground: 215 10% 12%;
+
+    --muted: 210 16% 96%;
+    --muted-foreground: 215 8% 45%;
+
+    --accent: 210 16% 96%;
+    --accent-foreground: 215 10% 12%;
+
+    --destructive: 2 78% 55%; /* red */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 22% 92%;
+    --input: 210 22% 92%;
+    --ring: 174 64% 35%;
+
+    --radius: 0.6rem;
+
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 215 8% 40%;
+    --sidebar-primary: 174 64% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 16% 96%;
+    --sidebar-accent-foreground: 215 10% 12%;
+    --sidebar-border: 210 22% 92%;
+    --sidebar-ring: 174 64% 35%;
+  }
+
+  /* Optional dark mode kept minimal but not enabled by default */
+  .dark {
+    --background: 215 20% 10%;
+    --foreground: 210 10% 96%;
+    --card: 215 20% 14%;
+    --card-foreground: 210 10% 96%;
+    --border: 215 16% 18%;
+    --input: 215 16% 18%;
+    --ring: 174 64% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  }
+
+  /* subtle card style */
+  .card {
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+}
